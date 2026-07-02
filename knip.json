@@ -24,6 +24,11 @@
   ],
   "project": ["src/**/*.{ts,tsx}", "tests/**/*.{ts,tsx}", "e2e/**/*.{ts,tsx}"],
   "ignore": ["src/components/ui/**"],
-  "ignoreDependencies": ["tw-animate-css", "pino-pretty", "tailwindcss"],
+  "ignoreDependencies": [
+    "tw-animate-css",
+    "pino-pretty",
+    "tailwindcss",
+    "@commitlint/config-conventional"
+  ],
   "ignoreExportsUsedInFile": true
 }
