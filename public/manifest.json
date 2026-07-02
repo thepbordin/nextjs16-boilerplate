@@ -10,10 +10,7 @@
   "orientation": "portrait-primary",
   "background_color": "#ede9fe",
   "theme_color": "#ede9fe",
-  "categories": [
-    "productivity",
-    "developer-tools"
-  ],
+  "categories": ["productivity", "developer-tools"],
   "icons": [
     {
       "src": "/favicon.ico",
