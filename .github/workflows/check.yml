@@ -17,29 +17,31 @@ jobs:
     steps:
       - uses: actions/checkout@v6
 
+      - name: Set up pnpm
+        uses: pnpm/action-setup@v6
+        with:
+          version: 10
+
       - name: Set up Node.js
         uses: actions/setup-node@v6
         with:
           node-version-file: '.github/nodejs.version'
-          cache: 'npm'
-
-      - name: Use npm 11
-        run: npm install -g npm@11
+          cache: 'pnpm'
 
       - name: Install dependencies
-        run: npm ci
+        run: pnpm install --frozen-lockfile
 
       - name: Type check
-        run: npm run typecheck
+        run: pnpm typecheck
 
       - name: Lint & format
-        run: npm run lint
+        run: pnpm lint
 
       - name: Knip (unused code/deps)
-        run: npm run knip
+        run: pnpm knip
 
       - name: Unit tests
-        run: npm run test
+        run: pnpm test
 
       - name: Build
-        run: npm run build
+        run: pnpm build
