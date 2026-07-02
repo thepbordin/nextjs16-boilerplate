@@ -1,31 +1,13 @@
 'use client';
 
+import { Avatar, Breadcrumbs, Button } from '@heroui/react';
 import { LogOut, PanelLeftClose, PanelLeftOpen } from 'lucide-react';
+import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useTranslations } from 'next-intl';
-import React from 'react';
-import { Avatar, AvatarFallback } from '@/components/ui/avatar';
-import {
-  Breadcrumb,
-  BreadcrumbItem,
-  BreadcrumbLink,
-  BreadcrumbList,
-  BreadcrumbPage,
-  BreadcrumbSeparator,
-} from '@/components/ui/breadcrumb';
-import { Button } from '@/components/ui/button';
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuLabel,
-  DropdownMenuSeparator,
-  DropdownMenuTrigger,
-} from '@/components/ui/dropdown-menu';
 import { useAuth } from '@/features/auth/hooks/auth-provider';
 import LanguageSwitcher from '@/features/i18n/components/language-switcher';
 import { ThemeToggle } from '@/features/theme/components/theme-toggle';
-import { cn } from '@/libs/utils';
 import { useSidebarCollapsed } from './sidebar';
 
 export function Topbar() {
@@ -53,9 +35,10 @@ export function Topbar() {
       <div className="flex min-w-0 flex-1 items-center gap-3">
         <Button
           variant="ghost"
-          size="icon"
+          size="sm"
+          isIconOnly
           className="hidden h-8 w-8 cursor-pointer text-muted-foreground hover:bg-accent/40 hover:text-foreground md:flex"
-          onClick={() => setCollapsed(!collapsed)}
+          onPress={() => setCollapsed(!collapsed)}
           aria-expanded={!collapsed}
           aria-label={collapsed ? 'Expand sidebar' : 'Collapse sidebar'}
         >
@@ -67,34 +50,23 @@ export function Topbar() {
         </Button>
 
         <div className="min-w-0 flex-1">
-          <Breadcrumb>
-            <BreadcrumbList>
-              {segments.length === 0 ? (
-                <BreadcrumbItem>
-                  <BreadcrumbPage>{t('navigation.dashboard')}</BreadcrumbPage>
-                </BreadcrumbItem>
-              ) : (
-                segments.map((segment, index) => {
-                  const isLast = index === segments.length - 1;
-                  const path = `/${segments.slice(0, index + 1).join('/')}`;
-                  const label = getSegmentLabel(segment);
+          <Breadcrumbs className="min-w-0">
+            {segments.length === 0 ? (
+              <Breadcrumbs.Item>{t('navigation.dashboard')}</Breadcrumbs.Item>
+            ) : (
+              segments.map((segment, index) => {
+                const isLast = index === segments.length - 1;
+                const path = `/${segments.slice(0, index + 1).join('/')}`;
+                const label = getSegmentLabel(segment);
 
-                  return (
-                    <React.Fragment key={path}>
-                      {index > 0 && <BreadcrumbSeparator />}
-                      <BreadcrumbItem>
-                        {isLast ? (
-                          <BreadcrumbPage>{label}</BreadcrumbPage>
-                        ) : (
-                          <BreadcrumbLink href={path}>{label}</BreadcrumbLink>
-                        )}
-                      </BreadcrumbItem>
-                    </React.Fragment>
-                  );
-                })
-              )}
-            </BreadcrumbList>
-          </Breadcrumb>
+                return (
+                  <Breadcrumbs.Item key={path}>
+                    {isLast ? label : <Link href={path}>{label}</Link>}
+                  </Breadcrumbs.Item>
+                );
+              })
+            )}
+          </Breadcrumbs>
         </div>
       </div>
 
@@ -108,47 +80,24 @@ export function Topbar() {
 
         {/* User Account Menu */}
         {user && (
-          <DropdownMenu>
-            <DropdownMenuTrigger asChild>
-              <button className="flex shrink-0 cursor-pointer items-center gap-2 rounded-full border border-border/40 bg-background/40 p-1 backdrop-blur-xl transition-all hover:border-primary/30 hover:bg-accent/40 focus:outline-hidden">
-                <Avatar className="size-8 h-8 w-8 shrink-0">
-                  <AvatarFallback className="bg-primary/10 text-xs font-semibold text-primary">
-                    {initials}
-                  </AvatarFallback>
-                </Avatar>
-                <span className="hidden max-w-[120px] truncate pr-2 text-xs font-medium text-foreground lg:inline-block">
-                  {user.email}
-                </span>
-              </button>
-            </DropdownMenuTrigger>
-            <DropdownMenuContent className="w-64" align="end">
-              <DropdownMenuLabel className="font-normal">
-                <div className="flex items-center justify-between gap-2">
-                  <span className="max-w-[140px] truncate text-sm leading-none font-medium">
-                    {user.email}
-                  </span>
-                  <span
-                    className={cn(
-                      'inline-flex shrink-0 items-center rounded-full border px-1.5 py-0.5 text-[10px] font-semibold capitalize',
-                      user.role === 'admin'
-                        ? 'border-primary/20 bg-primary/15 text-primary'
-                        : 'border-border bg-muted text-muted-foreground',
-                    )}
-                  >
-                    {user.role}
-                  </span>
-                </div>
-              </DropdownMenuLabel>
-              <DropdownMenuSeparator />
-              <DropdownMenuItem
-                className="cursor-pointer text-destructive focus:bg-destructive/10 focus:text-destructive"
-                onClick={() => void signOut()}
-              >
-                <LogOut className="h-4 w-4" />
-                <span>{t('navigation.logout')}</span>
-              </DropdownMenuItem>
-            </DropdownMenuContent>
-          </DropdownMenu>
+          <div className="flex shrink-0 items-center gap-2 rounded-full border border-border/40 bg-background/40 p-1 backdrop-blur-xl">
+            <Avatar className="h-8 w-8 shrink-0">
+              <Avatar.Fallback>{initials}</Avatar.Fallback>
+            </Avatar>
+            <span className="hidden max-w-[120px] truncate pr-2 text-xs font-medium text-foreground lg:inline-block">
+              {user.email}
+            </span>
+            <Button
+              type="button"
+              variant="tertiary"
+              size="sm"
+              isIconOnly
+              onPress={() => void signOut()}
+              aria-label={t('navigation.logout')}
+            >
+              <LogOut className="h-4 w-4" />
+            </Button>
+          </div>
         )}
       </div>
     </header>

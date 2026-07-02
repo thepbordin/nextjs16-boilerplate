@@ -37,8 +37,7 @@
     "dashboard": "Panel de control",
     "profile": "Perfil",
     "logout": "Cerrar sesión",
-    "login": "Iniciar sesión",
-    "uiComponents": "Componentes UI"
+    "login": "Iniciar sesión"
   },
   "auth": {
     "login": {
@@ -87,7 +86,7 @@
       "seo": "SEO programático y metadatos dinámicos",
       "production": "Arquitectura SaaS optimizada para producción",
       "stack": "Next.js 16, TypeScript y Tailwind",
-      "ui-experience": "Componentes shadcn/ui totalmente personalizables"
+      "ui-experience": "Componentes HeroUI v3 con estilos Tailwind v4"
     }
   },
   "about": {
@@ -130,31 +129,10 @@
     "language": "Idioma",
     "tools": "Herramientas"
   },
-  "uiComponents": {
-    "title": "Componentes UI",
-    "description": "Explora más de 40 primitivos shadcn/ui y componentes personalizados con variantes, tamaños y estados interactivos.",
-    "onThisPage": "En esta página",
-    "sections": {
-      "actions": "Acciones",
-      "actionsDesc": "Botones, toggles y acciones agrupadas.",
-      "forms": "Formularios",
-      "formsDesc": "Entradas, selectores y ayudas de formulario.",
-      "feedback": "Retroalimentación",
-      "feedbackDesc": "Alertas, insignias, progreso y estados de carga.",
-      "dataDisplay": "Visualización de datos",
-      "dataDisplayDesc": "Tarjetas, tablas, avatares y elementos visuales.",
-      "navigation": "Navegación",
-      "navigationDesc": "Migas de pan, pestañas y menús.",
-      "overlays": "Superposiciones",
-      "overlaysDesc": "Diálogos, paneles, popovers y menús.",
-      "layout": "Diseño",
-      "layoutDesc": "Acordeón, carrusel, calendario y plegable."
-    }
-  },
   "errors": {
-    "404": "Página no encontrada",
     "401": "No autorizado",
     "403": "Prohibido",
+    "404": "Página no encontrada",
     "500": "Error interno del servidor",
     "generic": "Algo salió mal. Por favor intente de nuevo.",
     "unauthorizedDescription": "No tienes permiso para acceder a esta página.",

@@ -11,14 +11,14 @@ container deployment.
 
 - Next.js 16 App Router with React 19 and TypeScript 6.
 - Node.js 22.12+ and npm.
-- Tailwind CSS 4, Radix UI, CVA, shadcn-style components, and lucide icons.
+- Tailwind CSS 4, HeroUI v3, and lucide icons.
 - BetterAuth for email/password auth and optional Google OAuth.
 - Permission-based RBAC for `user` and `admin` dashboard access.
 - next-intl with cookie-based locale selection and six bundled locales.
 - TanStack Query plus a small `ofetch` API client for browser-side data.
 - T3 Env and Zod for runtime environment validation.
 - Sentry instrumentation, Pino logging, optional Upstash rate limiting.
-- Biome, TypeScript, Knip, Vitest, React Testing Library, and Playwright.
+- Biome, TypeScript, Knip, Vitest, and Playwright.
 - Docker standalone output for self-hosted deployment.
 
 ## Requirements
@@ -74,13 +74,11 @@ and removing or replacing the demo auth module if it is no longer needed.
 |-- src/
 |   |-- app/                 Next.js App Router routes and layouts
 |   |   |-- (auth)/          Login, register, password reset routes
-|   |   |-- (public)/        Public home/about/UI showcase pages
+|   |   |-- (public)/        Public home/about pages
 |   |   |-- (protected)/     Authenticated dashboard area
 |   |   `-- api/             Route handlers for auth and health checks
 |   |-- components/
-|   |   |-- shared/          Product-level shared components
-|   |   |-- icons/           Local icon components
-|   |   `-- ui/              Reusable shadcn-style UI primitives
+|   |   `-- shared/          Product-level shared components
 |   |-- features/            Vertical feature modules
 |   |   |-- auth/            BetterAuth, demo accounts, RBAC, schemas
 |   |   |-- i18n/            next-intl request and routing helpers
@@ -191,14 +189,17 @@ To add a locale:
 
 ## UI and Styling
 
-Reusable UI primitives live in `src/components/ui`. The shadcn configuration in
-`components.json` uses:
+HeroUI v3 provides reusable controls through `@heroui/react`, with styles loaded
+from `src/app/globals.css` immediately after Tailwind CSS:
 
-- `src/app/globals.css` for Tailwind CSS 4 styles.
-- `@/components`, `@/components/ui`, `@/libs`, and `@/hooks` aliases.
-- lucide as the icon library.
+```css
+@import "tailwindcss";
+@import "@heroui/styles";
+```
 
-Prefer existing UI primitives before adding new component patterns.
+Product-level shared components live in `src/components/shared`, and lucide is
+used for common icons. Prefer HeroUI components before adding new component
+patterns.
 
 ## Testing and Quality
 

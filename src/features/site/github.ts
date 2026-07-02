@@ -1,8 +1,3 @@
-export const githubRepoUrl = 'https://github.com/salmanshahriar/Next-Elite';
-
-export const vercelDeployUrl =
-  'https://vercel.com/new/clone?repository-url=https://github.com/salmanshahriar/Next-Elite';
-
 const githubRepoApi = 'https://api.github.com/repos/salmanshahriar/Next-Elite';
 
 export function formatGitHubStars(count: number) {

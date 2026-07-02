@@ -32,7 +32,7 @@ Core product capabilities:
 - Role-based access for `user` and `admin`.
 - Parallel dashboard slots for user/admin protected views.
 - next-intl with cookie-based locale selection.
-- shadcn-style UI primitives and Tailwind CSS 4.
+- HeroUI v3 components and Tailwind CSS 4.
 - TanStack Query and `ofetch` for browser-side API data.
 - T3 Env validation for server/client environment variables.
 - Sentry instrumentation, Vercel Analytics, Pino logging, and optional Upstash
@@ -46,7 +46,7 @@ The app uses the Next.js App Router from `src/app`.
 
 ```text
 src/app/
-|-- (public)/        Public routes: home, about, UI showcase
+|-- (public)/        Public routes: home, about
 |-- (auth)/          Login, register, password reset
 |-- (protected)/     Authenticated dashboard shell
 |   |-- @admin/      Admin dashboard parallel slot
@@ -111,15 +111,15 @@ src/features/
 ```
 
 Use the feature folder when code belongs to one vertical concern. Use `src/libs`
-only for cross-cutting infrastructure and `src/components/ui` only for reusable
-primitive UI.
+only for cross-cutting infrastructure and `src/components/shared` only for
+product-level shared UI.
 
 ## Configuration Map
 
 - `package.json`: scripts, dependencies, lint-staged, Prettier, commitlint.
 - `next.config.mjs`: standalone output, next-intl plugin, bundle analyzer,
   strict mode, image behavior.
-- `components.json`: shadcn-style aliases and UI defaults.
+- `src/app/globals.css`: Tailwind CSS and HeroUI style imports.
 - `biome.json`: formatting and linting policy.
 - `tsconfig.json`: strict TypeScript settings and `@/*` path alias.
 - `.env.example`: documented runtime configuration.

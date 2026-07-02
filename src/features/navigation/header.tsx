@@ -1,21 +1,12 @@
 'use client';
 
+import { Avatar, Button } from '@heroui/react';
 import { LogOut, Menu, X } from 'lucide-react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useLocale, useTranslations } from 'next-intl';
 import { useEffect, useState } from 'react';
 import { AppBrand } from '@/components/shared/app-brand';
-import { Avatar, AvatarFallback } from '@/components/ui/avatar';
-import { Button } from '@/components/ui/button';
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuLabel,
-  DropdownMenuSeparator,
-  DropdownMenuTrigger,
-} from '@/components/ui/dropdown-menu';
 import { useAuth } from '@/features/auth/hooks/auth-provider';
 import LanguageSwitcher from '@/features/i18n/components/language-switcher';
 import { ThemeToggle } from '@/features/theme/components/theme-toggle';
@@ -92,17 +83,6 @@ const Header = () => {
               {t('home')}
             </Link>
             <Link
-              href="/ui-components"
-              className={cn(
-                'rounded-md px-3 py-2 text-sm font-medium transition-colors',
-                pathname === '/ui-components'
-                  ? 'text-primary'
-                  : 'text-muted-foreground hover:bg-accent hover:text-foreground',
-              )}
-            >
-              {t('uiComponents')}
-            </Link>
-            <Link
               href="/about"
               className={cn(
                 'rounded-md px-3 py-2 text-sm font-medium transition-colors',
@@ -135,51 +115,31 @@ const Header = () => {
             </div>
 
             {user ? (
-              <DropdownMenu>
-                <DropdownMenuTrigger asChild>
-                  <button className="flex shrink-0 cursor-pointer items-center gap-2 rounded-full border border-border/40 bg-background/40 p-1 backdrop-blur-xl transition-all hover:border-primary/30 hover:bg-accent/40 focus:outline-hidden">
-                    <Avatar className="size-8 h-8 w-8 shrink-0">
-                      <AvatarFallback className="bg-primary/10 text-xs font-semibold text-primary">
-                        {initials}
-                      </AvatarFallback>
-                    </Avatar>
-                    <span className="hidden max-w-[120px] truncate pr-2 text-xs font-medium text-foreground lg:inline-block">
-                      {user.email}
-                    </span>
-                  </button>
-                </DropdownMenuTrigger>
-                <DropdownMenuContent className="w-64" align="end">
-                  <DropdownMenuLabel className="font-normal">
-                    <div className="flex items-center justify-between gap-2">
-                      <span className="max-w-[140px] truncate text-sm leading-none font-medium">
-                        {user.email}
-                      </span>
-                      <span
-                        className={cn(
-                          'inline-flex shrink-0 items-center rounded-full border px-1.5 py-0.5 text-[10px] font-semibold capitalize',
-                          user.role === 'admin'
-                            ? 'border-primary/20 bg-primary/15 text-primary'
-                            : 'border-border bg-muted text-muted-foreground',
-                        )}
-                      >
-                        {user.role}
-                      </span>
-                    </div>
-                  </DropdownMenuLabel>
-                  <DropdownMenuSeparator />
-                  <DropdownMenuItem
-                    className="cursor-pointer text-destructive focus:bg-destructive/10 focus:text-destructive"
-                    onClick={() => void signOut()}
-                  >
-                    <LogOut className="h-4 w-4" />
-                    <span>{t('logout')}</span>
-                  </DropdownMenuItem>
-                </DropdownMenuContent>
-              </DropdownMenu>
+              <div className="flex items-center gap-2">
+                <Avatar className="h-8 w-8 shrink-0">
+                  <Avatar.Fallback>{initials}</Avatar.Fallback>
+                </Avatar>
+                <span className="hidden max-w-[120px] truncate text-xs font-medium text-foreground lg:inline-block">
+                  {user.email}
+                </span>
+                <Button
+                  type="button"
+                  variant="tertiary"
+                  size="sm"
+                  isIconOnly
+                  onPress={() => void signOut()}
+                  aria-label={t('logout')}
+                >
+                  <LogOut className="h-4 w-4" />
+                </Button>
+              </div>
             ) : (
-              <Button asChild size="sm" className="h-8 rounded-full text-xs">
-                <Link href="/login">{t('login')}</Link>
-              </Button>
+              <Link
+                href="/login"
+                className="inline-flex h-8 items-center justify-center rounded-full bg-primary px-3 text-xs font-semibold text-primary-foreground transition-opacity hover:opacity-90"
+              >
+                {t('login')}
+              </Link>
             )}
           </div>
 
@@ -189,8 +149,9 @@ const Header = () => {
             <Button
               variant="ghost"
               size="sm"
+              isIconOnly
               className="h-9 w-9 p-0"
-              onClick={handleMobileMenuToggle}
+              onPress={handleMobileMenuToggle}
               aria-label="Toggle menu"
             >
               {mobileMenuOpen ? (
@@ -232,18 +193,6 @@ const Header = () => {
                 {t('home')}
               </Link>
               <Link
-                href="/ui-components"
-                onClick={() => setMobileMenuOpen(false)}
-                className={cn(
-                  'rounded-md px-3 py-2 text-sm font-medium transition-colors',
-                  pathname === '/ui-components'
-                    ? 'text-primary'
-                    : 'text-muted-foreground hover:bg-accent hover:text-foreground',
-                )}
-              >
-                {t('uiComponents')}
-              </Link>
-              <Link
                 href="/about"
                 onClick={() => setMobileMenuOpen(false)}
                 className={cn(
@@ -273,60 +222,34 @@ const Header = () => {
 
             <div className="flex items-center justify-center gap-4 border-t border-border pt-4">
               {user ? (
-                <DropdownMenu>
-                  <DropdownMenuTrigger asChild>
-                    <button className="flex shrink-0 cursor-pointer items-center rounded-full border border-border/40 bg-background/40 p-1 backdrop-blur-xl transition-all hover:border-primary/30 hover:bg-accent/40 focus:outline-hidden">
-                      <Avatar className="size-8 h-8 w-8 shrink-0">
-                        <AvatarFallback className="bg-primary/10 text-xs font-semibold text-primary">
-                          {initials}
-                        </AvatarFallback>
-                      </Avatar>
-                      <span className="max-w-[120px] truncate pr-2 text-xs font-medium text-foreground">
-                        {user.email}
-                      </span>
-                    </button>
-                  </DropdownMenuTrigger>
-                  <DropdownMenuContent className="w-56" align="end">
-                    <DropdownMenuLabel className="font-normal">
-                      <div className="flex items-center justify-between gap-2">
-                        <span className="max-w-[120px] truncate text-sm leading-none font-medium">
-                          {user.email}
-                        </span>
-                        <span
-                          className={cn(
-                            'inline-flex shrink-0 items-center rounded-full border px-1.5 py-0.5 text-[10px] font-semibold capitalize',
-                            user.role === 'admin'
-                              ? 'border-primary/20 bg-primary/15 text-primary'
-                              : 'border-border bg-muted text-muted-foreground',
-                          )}
-                        >
-                          {user.role}
-                        </span>
-                      </div>
-                    </DropdownMenuLabel>
-                    <DropdownMenuSeparator />
-                    <DropdownMenuItem
-                      className="cursor-pointer text-destructive focus:bg-destructive/10 focus:text-destructive"
-                      onClick={() => {
-                        void signOut();
-                        setMobileMenuOpen(false);
-                      }}
-                    >
-                      <LogOut className="h-4 w-4" />
-                      <span>{t('logout')}</span>
-                    </DropdownMenuItem>
-                  </DropdownMenuContent>
-                </DropdownMenu>
+                <div className="flex items-center gap-3">
+                  <Avatar className="h-8 w-8 shrink-0">
+                    <Avatar.Fallback>{initials}</Avatar.Fallback>
+                  </Avatar>
+                  <span className="max-w-[120px] truncate text-xs font-medium text-foreground">
+                    {user.email}
+                  </span>
+                  <Button
+                    type="button"
+                    variant="danger-soft"
+                    size="sm"
+                    onPress={() => {
+                      void signOut();
+                      setMobileMenuOpen(false);
+                    }}
+                  >
+                    <LogOut className="h-4 w-4" />
+                    <span>{t('logout')}</span>
+                  </Button>
+                </div>
               ) : (
-                <Button
-                  asChild
-                  size="sm"
-                  className="h-8 rounded-full px-3 text-xs"
+                <Link
+                  href="/login"
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="inline-flex h-8 items-center justify-center rounded-full bg-primary px-3 text-xs font-semibold text-primary-foreground transition-opacity hover:opacity-90"
                 >
-                  <Link href="/login" onClick={() => setMobileMenuOpen(false)}>
-                    {t('login')}
-                  </Link>
-                </Button>
+                  {t('login')}
+                </Link>
               )}
             </div>
           </div>

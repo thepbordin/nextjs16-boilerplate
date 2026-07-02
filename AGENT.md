@@ -38,7 +38,6 @@ rtk npm run build
 - Site metadata and brand config: `src/features/site/site.config.json`
 - Runtime env validation: `src/libs/env.ts`
 - API client: `src/libs/api-client.ts`
-- UI primitives: `src/components/ui/`
 - Shared app-level components: `src/components/shared/`
 - Tests: colocated `*.test.ts(x)`, `tests/`, and `e2e/`
 
@@ -50,9 +49,8 @@ rtk npm run build
 - Use `requireUser()` and `requirePermission()` for protected server-rendered
   pages.
 - Use `apiFetch` with Zod schemas for typed client/API data when practical.
-- Put reusable UI primitives in `src/components/ui` only when they are broadly
-  reusable; feature-specific UI belongs inside the relevant `src/features/*`
-  folder.
+- Prefer HeroUI components for reusable controls; feature-specific UI belongs
+  inside the relevant `src/features/*` folder.
 - Keep locale keys synchronized across every file in `messages/`.
 - Update `src/features/site/site.config.json` instead of hard-coding product
   metadata in layouts or pages.
@@ -62,8 +60,10 @@ rtk npm run build
 ## Styling and Components
 
 - Tailwind CSS 4 is configured through `src/app/globals.css`.
-- shadcn-style component settings live in `components.json`.
-- Use `@/components/ui`, `@/libs/utils`, and other configured aliases.
+- HeroUI styles are imported from `src/app/globals.css` immediately after
+  Tailwind CSS.
+- Use `@heroui/react`, `@/components/shared`, `@/libs/utils`, and other
+  configured aliases.
 - Use lucide icons when adding common UI controls.
 - Match the existing compact SaaS/admin visual language.
 

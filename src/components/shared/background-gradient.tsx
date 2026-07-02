@@ -1,13 +1,10 @@
-import type { ReactNode } from 'react';
-
-export function BackgroundGradient(): ReactNode {
+export function BackgroundGradient() {
   return (
-    <div aria-hidden className="page-gradient page-gradient--fixed">
-      <div className="page-gradient__layer page-gradient__base" />
-      <div className="page-gradient__layer page-gradient__right-top" />
-      <div className="page-gradient__layer page-gradient__right-bottom" />
-      <div className="page-gradient__layer page-gradient__left-primary" />
-      <div className="page-gradient__layer page-gradient__left-soft" />
+    <div
+      aria-hidden
+      className="pointer-events-none fixed inset-0 -z-10 bg-[var(--page-chrome)]"
+    >
+      <div className="absolute inset-0 bg-[image:var(--page-gradient-left-primary),var(--page-gradient-right-top),var(--page-gradient-right-bottom)]" />
     </div>
   );
 }

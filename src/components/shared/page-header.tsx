@@ -1,64 +1,42 @@
 import type { ReactNode } from 'react';
 import { cn } from '@/libs/utils';
 
-interface PageHeaderProps {
-  title: string;
-  subtitle?: string;
-  actions?: ReactNode;
-  className?: string;
+export function PageLayout({
+  children,
+  centered = false,
+}: {
+  children: ReactNode;
+  centered?: boolean;
+}) {
+  return (
+    <div
+      className={cn(
+        'flex min-h-[calc(100vh-var(--app-header-height)-3rem)] flex-col gap-6',
+        centered && 'items-center justify-center text-center',
+      )}
+    >
+      {children}
+    </div>
+  );
 }
 
 export function PageHeader({
   title,
   subtitle,
-  actions,
-  className,
-}: PageHeaderProps) {
+}: {
+  title: string;
+  subtitle?: string;
+}) {
   return (
-    <div
-      className={cn(
-        'flex w-full min-w-0 shrink-0 flex-col gap-4 sm:flex-row sm:items-start sm:justify-between',
-        className,
-      )}
-    >
-      <div className="min-w-0 space-y-1">
-        <h1 className="text-2xl font-bold tracking-tight text-foreground sm:text-3xl">
-          {title}
-        </h1>
-        {subtitle ? (
-          <p className="max-w-3xl text-sm text-muted-foreground sm:text-base">
-            {subtitle}
-          </p>
-        ) : null}
-      </div>
-      {actions ? (
-        <div className="flex shrink-0 items-center gap-2">{actions}</div>
+    <header className="space-y-2">
+      <h1 className="text-2xl font-bold tracking-tight text-foreground sm:text-3xl">
+        {title}
+      </h1>
+      {subtitle ? (
+        <p className="max-w-2xl text-sm leading-relaxed text-muted-foreground">
+          {subtitle}
+        </p>
       ) : null}
-    </div>
-  );
-}
-
-interface PageLayoutProps {
-  children: ReactNode;
-  className?: string;
-  centered?: boolean;
-}
-
-export function PageLayout({
-  children,
-  className,
-  centered = false,
-}: PageLayoutProps) {
-  return (
-    <div
-      className={cn(
-        'flex w-full min-w-0 flex-col gap-6',
-        centered &&
-          'min-h-[calc(100dvh-8.5rem)] justify-center md:min-h-[calc(100dvh-var(--app-header-height))]',
-        className,
-      )}
-    >
-      {children}
-    </div>
+    </header>
   );
 }

@@ -1,9 +1,9 @@
 'use client';
 
+import { Button } from '@heroui/react';
 import { Moon, Sun } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { useRef, useSyncExternalStore } from 'react';
-import { Switch } from '@/components/ui/switch';
 import { useTheme } from '@/features/theme/context/theme-provider';
 import { cn } from '@/libs/utils';
 
@@ -19,7 +19,7 @@ export function ThemeToggle({
   const { theme, setTheme } = useTheme();
   const t = useTranslations();
   const lastClickCoords = useRef<{ x: number; y: number } | null>(null);
-  const switchRef = useRef<HTMLDivElement>(null);
+  const switchRef = useRef<HTMLButtonElement>(null);
 
   const mounted = useSyncExternalStore(
     // biome-ignore lint: Intentionally disable the theme when HTML is not available
@@ -73,25 +73,23 @@ export function ThemeToggle({
   }
 
   const switchComponent = (
-    <div
+    <Button
       ref={switchRef}
+      type="button"
+      variant="tertiary"
+      size="sm"
+      isIconOnly
       onPointerDown={handlePointerDown}
-      className="inline-flex"
+      onPress={() => toggleTheme()}
+      aria-label={t('common.toggleTheme')}
+      className="h-9 w-9 rounded-full"
     >
-      <Switch
-        checked={isDark}
-        onCheckedChange={() => toggleTheme()}
-        size="lg"
-        className="data-[state=checked]:bg-primary data-[state=unchecked]:bg-muted-foreground/20 dark:data-[state=unchecked]:bg-muted-foreground/25"
-        checkedIcon={
-          <Moon className="h-3 w-3 animate-in text-primary duration-300 fade-in zoom-in" />
-        }
-        uncheckedIcon={
-          <Sun className="h-3 w-3 animate-in text-amber-500 duration-300 fade-in zoom-in" />
-        }
-        aria-label={t('common.toggleTheme')}
-      />
-    </div>
+      {isDark ? (
+        <Moon className="h-4 w-4 text-primary" />
+      ) : (
+        <Sun className="h-4 w-4 text-amber-500" />
+      )}
+    </Button>
   );
 
   if (variant === 'titled') {

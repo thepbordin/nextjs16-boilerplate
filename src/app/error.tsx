@@ -1,8 +1,8 @@
 'use client';
 
+import { Button } from '@heroui/react';
 import Link from 'next/link';
 import { useEffect } from 'react';
-import { Button } from '@/components/ui/button';
 
 interface GlobalErrorProps {
   error: Error & { digest?: string };
@@ -27,12 +27,15 @@ const GlobalError = ({ error, reset }: GlobalErrorProps) => {
               home page.
             </p>
             <div className="flex items-center justify-center gap-3">
-              <Button type="button" onClick={() => reset()}>
+              <Button type="button" variant="primary" onPress={() => reset()}>
                 Try again
               </Button>
-              <Button asChild variant="outline">
-                <Link href="/">Back to home</Link>
-              </Button>
+              <Link
+                href="/"
+                className="inline-flex h-10 items-center justify-center rounded-xl border border-border px-4 text-sm font-semibold text-foreground transition-colors hover:bg-accent"
+              >
+                Back to home
+              </Link>
             </div>
           </div>
         </div>

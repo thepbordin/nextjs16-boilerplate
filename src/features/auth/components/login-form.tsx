@@ -1,17 +1,12 @@
 'use client';
 
+import { Button, Card, Input } from '@heroui/react';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useRouter } from 'next/navigation';
 import { useTranslations } from 'next-intl';
 import { useEffect, useState } from 'react';
 import { useForm } from 'react-hook-form';
 import TextLink from '@/components/shared/text-link';
-import { Button } from '@/components/ui/button';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { Input } from '@/components/ui/input';
-import InputError from '@/components/ui/input-error';
-import { Label } from '@/components/ui/label';
-import { PasswordInput } from '@/components/ui/password-input';
 import {
   type DemoAccount,
   DemoCredentials,
@@ -82,10 +77,10 @@ const LoginForm = () => {
   return (
     <div className="flex min-h-screen items-center justify-center px-4 py-10">
       <Card className="w-full max-w-md">
-        <CardHeader>
-          <CardTitle>{t('title')}</CardTitle>
-        </CardHeader>
-        <CardContent>
+        <Card.Header>
+          <Card.Title>{t('title')}</Card.Title>
+        </Card.Header>
+        <Card.Content>
           <form
             className="flex flex-col gap-4 sm:gap-6"
             onSubmit={onSubmit}
@@ -93,7 +88,9 @@ const LoginForm = () => {
           >
             <div className="grid gap-4 sm:gap-6">
               <div className="grid gap-2">
-                <Label htmlFor="email">{t('email')}</Label>
+                <label htmlFor="email" className="text-sm font-medium">
+                  {t('email')}
+                </label>
                 <Input
                   id="email"
                   type="email"
@@ -104,20 +101,31 @@ const LoginForm = () => {
                   aria-invalid={!!emailError}
                   {...form.register('email')}
                 />
-                <InputError message={emailError} />
+                {emailError ? (
+                  <p className="text-sm text-destructive" role="alert">
+                    {emailError}
+                  </p>
+                ) : null}
               </div>
 
               <div className="grid gap-2">
-                <Label htmlFor="password">{t('password')}</Label>
-                <PasswordInput
+                <label htmlFor="password" className="text-sm font-medium">
+                  {t('password')}
+                </label>
+                <Input
                   id="password"
+                  type="password"
                   autoComplete="current-password"
                   tabIndex={2}
                   placeholder={t('passwordPlaceholder')}
                   aria-invalid={!!passwordError}
                   {...form.register('password')}
                 />
-                <InputError message={passwordError} />
+                {passwordError ? (
+                  <p className="text-sm text-destructive" role="alert">
+                    {passwordError}
+                  </p>
+                ) : null}
               </div>
 
               {serverError && (
@@ -136,8 +144,8 @@ const LoginForm = () => {
 
               <Button
                 type="submit"
-                tabIndex={3}
-                loading={form.formState.isSubmitting}
+                isPending={form.formState.isSubmitting}
+                variant="primary"
               >
                 {t('submit')}
               </Button>
@@ -156,8 +164,8 @@ const LoginForm = () => {
                     type="button"
                     variant="outline"
                     className="w-full"
-                    onClick={() => signInWithGoogle()}
-                    loading={form.formState.isSubmitting}
+                    onPress={() => signInWithGoogle()}
+                    isPending={form.formState.isSubmitting}
                   >
                     {t('signInWithGoogle')}
                   </Button>
@@ -174,7 +182,7 @@ const LoginForm = () => {
           </p>
 
           {isDemoMode && <DemoCredentials onSelect={handleDemoSelect} />}
-        </CardContent>
+        </Card.Content>
       </Card>
     </div>
   );

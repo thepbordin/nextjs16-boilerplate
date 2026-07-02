@@ -37,8 +37,7 @@
     "dashboard": "仪表板",
     "profile": "个人资料",
     "logout": "退出登录",
-    "login": "登录",
-    "uiComponents": "UI 组件"
+    "login": "登录"
   },
   "auth": {
     "login": {
@@ -87,7 +86,7 @@
       "seo": "程序化 SEO 和动态元数据",
       "production": "针对生产优化的 SaaS 架构",
       "stack": "Next.js 16, TypeScript 和 Tailwind",
-      "ui-experience": "完全可定制的 shadcn/ui 组件"
+      "ui-experience": "HeroUI v3 组件与 Tailwind v4 样式"
     }
   },
   "about": {
@@ -130,31 +129,10 @@
     "language": "语言",
     "tools": "工具"
   },
-  "uiComponents": {
-    "title": "UI 组件",
-    "description": "浏览 40+ 个 shadcn/ui 基础组件和自定义组件的变体、尺寸和交互状态。",
-    "onThisPage": "本页目录",
-    "sections": {
-      "actions": "操作",
-      "actionsDesc": "按钮、开关和组合操作。",
-      "forms": "表单",
-      "formsDesc": "输入框、选择器和表单辅助组件。",
-      "feedback": "反馈",
-      "feedbackDesc": "警告、徽章、进度和加载状态。",
-      "dataDisplay": "数据展示",
-      "dataDisplayDesc": "卡片、表格、头像和视觉元素。",
-      "navigation": "导航",
-      "navigationDesc": "面包屑、标签页和菜单。",
-      "overlays": "浮层",
-      "overlaysDesc": "对话框、抽屉、弹出框和菜单。",
-      "layout": "布局",
-      "layoutDesc": "手风琴、轮播、日历和可折叠组件。"
-    }
-  },
   "errors": {
-    "404": "页面未找到",
     "401": "未授权",
     "403": "禁止访问",
+    "404": "页面未找到",
     "500": "内部服务器错误",
     "generic": "出错了，请稍后再试。",
     "unauthorizedDescription": "您没有权限访问此页面。",

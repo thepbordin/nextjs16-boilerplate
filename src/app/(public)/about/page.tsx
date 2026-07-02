@@ -26,7 +26,7 @@ const audienceItems = [
 
 const stackItems = [
   'Next.js 16 App Router with React 19 and Tailwind v4',
-  '40+ shadcn/ui primitives plus custom components with a live showcase',
+  'HeroUI v3 components with Tailwind v4 styles',
   'ofetch API layer with TanStack Query for server-state caching',
   'React Hook Form + Zod for typed forms and inline validation',
 ];

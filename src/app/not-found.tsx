@@ -1,5 +1,4 @@
 import Link from 'next/link';
-import { Button } from '@/components/ui/button';
 
 const NotFound = () => {
   return (
@@ -10,9 +9,12 @@ const NotFound = () => {
         <p className="mb-8 max-w-md text-base text-muted-foreground">
           The page you&apos;re looking for doesn&apos;t exist.
         </p>
-        <Button asChild>
-          <Link href="/">Return to home</Link>
-        </Button>
+        <Link
+          href="/"
+          className="inline-flex h-10 items-center justify-center rounded-xl bg-primary px-4 text-sm font-semibold text-primary-foreground transition-opacity hover:opacity-90"
+        >
+          Return to home
+        </Link>
       </div>
     </div>
   );
