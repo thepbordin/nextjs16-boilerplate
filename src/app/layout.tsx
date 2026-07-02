@@ -1,19 +1,19 @@
+import { Analytics } from '@vercel/analytics/next';
+import type { Metadata, Viewport } from 'next';
+import { cookies } from 'next/headers';
+import { NextIntlClientProvider } from 'next-intl';
+import { getLocale, getMessages } from 'next-intl/server';
+import type { ReactNode } from 'react';
 import { fontSans } from '@/app/fonts';
 import Providers from '@/app/providers';
 import { getCurrentUser } from '@/features/auth/server/get-current-user';
 import {
   baseUrl,
   getLocaleDirection,
-  siteConfig,
   type Locale,
+  siteConfig,
 } from '@/features/site/config';
 import { cn } from '@/libs/utils';
-import { Analytics } from '@vercel/analytics/next';
-import type { Metadata, Viewport } from 'next';
-import { NextIntlClientProvider } from 'next-intl';
-import { getLocale, getMessages } from 'next-intl/server';
-import { cookies } from 'next/headers';
-import type { ReactNode } from 'react';
 import './globals.css';
 
 export const viewport: Viewport = {

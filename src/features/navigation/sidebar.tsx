@@ -1,5 +1,23 @@
 'use client';
 
+import * as Dialog from '@radix-ui/react-dialog';
+import {
+  LayoutDashboard,
+  LogOut,
+  type LucideIcon,
+  Menu,
+  UserCircle,
+} from 'lucide-react';
+import Link from 'next/link';
+import { usePathname } from 'next/navigation';
+import { useLocale, useTranslations } from 'next-intl';
+import {
+  type ReactNode,
+  useCallback,
+  useMemo,
+  useState,
+  useSyncExternalStore,
+} from 'react';
 import { AppBrand } from '@/components/shared/app-brand';
 import { Avatar, AvatarFallback } from '@/components/ui/avatar';
 import { Button } from '@/components/ui/button';
@@ -27,24 +45,6 @@ import { useAuth } from '@/features/auth/hooks/auth-provider';
 import LanguageSwitcher from '@/features/i18n/components/language-switcher';
 import { ThemeToggle } from '@/features/theme/components/theme-toggle';
 import { cn } from '@/libs/utils';
-import * as Dialog from '@radix-ui/react-dialog';
-import {
-  LayoutDashboard,
-  LogOut,
-  Menu,
-  UserCircle,
-  type LucideIcon,
-} from 'lucide-react';
-import { useLocale, useTranslations } from 'next-intl';
-import Link from 'next/link';
-import { usePathname } from 'next/navigation';
-import {
-  useCallback,
-  useMemo,
-  useState,
-  useSyncExternalStore,
-  type ReactNode,
-} from 'react';
 
 interface NavItem {
   id: string;
@@ -263,6 +263,7 @@ export const COLLAPSED_STORAGE_KEY = 'sidebar-collapsed';
 export const COLLAPSED_STORAGE_EVENT = 'sidebar-collapsed-change';
 
 export function subscribeToCollapsed(onStoreChange: () => void) {
+  // biome-ignore lint: Intentionally disable the theme when HTML is not available
   if (typeof window === 'undefined') return () => {};
 
   const handler = (event: StorageEvent | Event) => {

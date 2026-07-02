@@ -1,7 +1,7 @@
-import { UiComponentsShowcase } from '@/components/shared/ui-components-showcase';
-import { siteConfig } from '@/features/site/config';
 import type { Metadata } from 'next';
 import { getTranslations } from 'next-intl/server';
+import { UiComponentsShowcase } from '@/components/shared/ui-components-showcase';
+import { siteConfig } from '@/features/site/config';
 
 export const generateMetadata = async (): Promise<Metadata> => {
   const t = await getTranslations('uiComponents');

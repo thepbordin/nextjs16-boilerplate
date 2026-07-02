@@ -1,14 +1,12 @@
 'use client';
 
-import { cn } from '@/libs/utils';
 import { EyeClosedIcon, EyeIcon } from 'lucide-react';
 import * as React from 'react';
+import { cn } from '@/libs/utils';
 import { Input } from './input';
 
-interface PasswordInputProps extends Omit<
-  React.ComponentProps<'input'>,
-  'type'
-> {
+interface PasswordInputProps
+  extends Omit<React.ComponentProps<'input'>, 'type'> {
   error?: boolean;
   errorMessage?: string;
 }

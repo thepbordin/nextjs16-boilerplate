@@ -1,5 +1,5 @@
-import { cn } from '@/libs/utils';
 import type { ReactNode } from 'react';
+import { cn } from '@/libs/utils';
 
 interface PageHeaderProps {
   title: string;

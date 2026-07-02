@@ -1,11 +1,11 @@
 'use client';
 
-import { Switch } from '@/components/ui/switch';
-import { useTheme } from '@/features/theme/context/theme-provider';
-import { cn } from '@/libs/utils';
 import { Moon, Sun } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { useRef, useSyncExternalStore } from 'react';
+import { Switch } from '@/components/ui/switch';
+import { useTheme } from '@/features/theme/context/theme-provider';
+import { cn } from '@/libs/utils';
 
 interface ThemeToggleProps {
   variant?: 'default' | 'titled';
@@ -22,6 +22,7 @@ export function ThemeToggle({
   const switchRef = useRef<HTMLDivElement>(null);
 
   const mounted = useSyncExternalStore(
+    // biome-ignore lint: Intentionally disable the theme when HTML is not available
     () => () => {},
     () => true,
     () => false,

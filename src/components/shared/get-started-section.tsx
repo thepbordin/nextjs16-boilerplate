@@ -1,14 +1,14 @@
 'use client';
 
+import { Check, Copy, Terminal } from 'lucide-react';
+import { useState } from 'react';
+import { toast } from 'sonner';
 import { GithubIcon } from '@/components/icons/github-icon';
 import { VercelIcon } from '@/components/icons/vercel-icon';
 import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
 import { githubRepoUrl, vercelDeployUrl } from '@/features/site/github';
 import { cn } from '@/libs/utils';
-import { Check, Copy, Terminal } from 'lucide-react';
-import { useState } from 'react';
-import { toast } from 'sonner';
 
 const installLines = [
   `git clone ${githubRepoUrl}`,

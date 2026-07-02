@@ -1,5 +1,10 @@
 'use client';
 
+import { LogOut, Menu, X } from 'lucide-react';
+import Link from 'next/link';
+import { usePathname } from 'next/navigation';
+import { useLocale, useTranslations } from 'next-intl';
+import { useEffect, useState } from 'react';
 import { AppBrand } from '@/components/shared/app-brand';
 import { Avatar, AvatarFallback } from '@/components/ui/avatar';
 import { Button } from '@/components/ui/button';
@@ -17,11 +22,6 @@ import { ThemeToggle } from '@/features/theme/components/theme-toggle';
 import { setHeaderChromeActive } from '@/features/theme/context/theme-provider';
 import { useScroll } from '@/hooks/use-scroll';
 import { cn } from '@/libs/utils';
-import { LogOut, Menu, X } from 'lucide-react';
-import { useLocale, useTranslations } from 'next-intl';
-import Link from 'next/link';
-import { usePathname } from 'next/navigation';
-import { useEffect, useState } from 'react';
 
 const Header = () => {
   const t = useTranslations('navigation');

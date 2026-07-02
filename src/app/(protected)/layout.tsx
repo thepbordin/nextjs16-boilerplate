@@ -1,8 +1,8 @@
+import type { ReactNode } from 'react';
 import { hasPermission } from '@/features/auth/rbac/can';
 import { requireUser } from '@/features/auth/rbac/require';
 import { Sidebar } from '@/features/navigation/sidebar';
 import { Topbar } from '@/features/navigation/topbar';
-import type { ReactNode } from 'react';
 
 interface ProtectedLayoutProps {
   children: ReactNode;

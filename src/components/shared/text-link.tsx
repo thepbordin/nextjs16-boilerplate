@@ -1,6 +1,6 @@
-import { cn } from '@/libs/utils';
 import Link from 'next/link';
 import type { ComponentProps } from 'react';
+import { cn } from '@/libs/utils';
 
 type TextLinkProps = ComponentProps<typeof Link> & {
   variant?: 'default' | 'underlined';

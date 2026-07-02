@@ -2,12 +2,12 @@
 
 import {
   createContext,
+  type PropsWithChildren,
   useCallback,
   useContext,
   useEffect,
   useMemo,
   useSyncExternalStore,
-  type PropsWithChildren,
 } from 'react';
 import { flushSync } from 'react-dom';
 
@@ -81,6 +81,7 @@ function applyTheme(theme: Theme) {
 
 function subscribeToThemeStore(onStoreChange: () => void) {
   if (typeof window === 'undefined') {
+    // biome-ignore lint: Intentionally disable the theme when HTML is not available
     return () => {};
   }
 

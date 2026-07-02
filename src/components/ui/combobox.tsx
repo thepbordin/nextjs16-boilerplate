@@ -1,5 +1,7 @@
 'use client';
 
+import { CheckIcon, ChevronDownIcon } from 'lucide-react';
+import { useEffect, useRef, useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import {
@@ -8,8 +10,6 @@ import {
   PopoverTrigger,
 } from '@/components/ui/popover';
 import { cn } from '@/libs/utils';
-import { CheckIcon, ChevronDownIcon } from 'lucide-react';
-import { useEffect, useRef, useState } from 'react';
 
 export type ComboboxOption = {
   label: string;

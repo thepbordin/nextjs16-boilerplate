@@ -1,5 +1,5 @@
-import { env } from '@/libs/env';
 import { betterAuth } from 'better-auth';
+import { env } from '@/libs/env';
 
 if (
   process.env.NODE_ENV === 'production' &&

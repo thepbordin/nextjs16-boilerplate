@@ -1,6 +1,6 @@
+import type { ReactNode } from 'react';
 import { BackgroundGradient } from '@/components/shared/background-gradient';
 import Header from '@/features/navigation/header';
-import type { ReactNode } from 'react';
 
 const PublicLayout = ({ children }: { children: ReactNode }) => {
   return (

@@ -1,5 +1,5 @@
-import { env } from '@/libs/env';
 import { z } from 'zod';
+import { env } from '@/libs/env';
 import siteData from './site.config.json';
 
 const localeDefinitionSchema = z.object({

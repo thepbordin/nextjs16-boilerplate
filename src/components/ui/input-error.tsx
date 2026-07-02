@@ -1,5 +1,5 @@
-import { cn } from '@/libs/utils';
 import { type HTMLAttributes } from 'react';
+import { cn } from '@/libs/utils';
 
 export default function InputError({
   message,

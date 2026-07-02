@@ -5,9 +5,8 @@ import * as React from 'react';
 
 import { cn } from '@/libs/utils';
 
-interface SwitchProps extends React.ComponentProps<
-  typeof SwitchPrimitive.Root
-> {
+interface SwitchProps
+  extends React.ComponentProps<typeof SwitchPrimitive.Root> {
   checkedIcon?: React.ReactNode;
   uncheckedIcon?: React.ReactNode;
   size?: 'default' | 'lg';

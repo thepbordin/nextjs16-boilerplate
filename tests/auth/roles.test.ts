@@ -1,8 +1,8 @@
+import { describe, expect, it } from 'vitest';
 import {
   getPermissionsForRole,
   getRoleFromEmail,
 } from '@/features/auth/rbac/roles';
-import { describe, expect, it } from 'vitest';
 
 describe('roles', () => {
   it('resolves admin role from configured admin emails', () => {

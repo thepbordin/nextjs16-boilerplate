@@ -1,5 +1,5 @@
-@import 'tailwindcss';
-@import 'tw-animate-css';
+@import "tailwindcss";
+@import "tw-animate-css";
 
 @custom-variant dark (&:where(.dark, .dark *));
 
@@ -167,7 +167,7 @@
 
   /* ========== Typography ========== */
   --font-sans: var(--font-fredoka), system-ui, -apple-system, sans-serif;
-  --font-mono: ui-monospace, 'Cascadia Code', 'Courier New', monospace;
+  --font-mono: ui-monospace, "Cascadia Code", "Courier New", monospace;
 
   /* ========== Transitions ========== */
   --transition-fast: 150ms cubic-bezier(0.4, 0, 0.2, 1);
@@ -414,7 +414,7 @@
 
   html::before,
   html::after {
-    content: '';
+    content: "";
     position: fixed;
     left: 0;
     right: 0;
@@ -554,11 +554,11 @@
 
 /* ========== RTL Support ========== */
 
-[dir='rtl'] {
+[dir="rtl"] {
   direction: rtl;
 }
 
-[dir='ltr'] {
+[dir="ltr"] {
   direction: ltr;
 }
 
@@ -600,7 +600,7 @@
 }
 
 .ui-card::before {
-  content: '';
+  content: "";
   position: absolute;
   top: -35%;
   right: -35%;
@@ -620,7 +620,7 @@
 }
 
 .ui-card::after {
-  content: '';
+  content: "";
   position: absolute;
   inset: 0;
   border-radius: inherit;
@@ -761,7 +761,7 @@
 }
 
 .sidebar-glass::before {
-  content: '';
+  content: "";
   position: absolute;
   inset: 0;
   border-radius: inherit;
@@ -783,7 +783,7 @@
 }
 
 .sidebar-glass::after {
-  content: '';
+  content: "";
   position: absolute;
   inset: 0;
   border-radius: inherit;
@@ -870,7 +870,7 @@
 }
 
 .topbar-glass::before {
-  content: '';
+  content: "";
   position: absolute;
   top: -40%;
   left: 10%;
@@ -890,7 +890,7 @@
 }
 
 .topbar-glass::after {
-  content: '';
+  content: "";
   position: absolute;
   inset: 0;
   border-radius: inherit;
@@ -977,14 +977,14 @@
   color: var(--sidebar-foreground);
 }
 
-.sidebar-nav-admin[data-active='true'] {
+.sidebar-nav-admin[data-active="true"] {
   background: var(--sidebar-nav-active);
   color: var(--primary-foreground);
   font-weight: 500;
   box-shadow: var(--sidebar-nav-shadow);
 }
 
-.sidebar-nav-admin[data-active='true']:hover {
+.sidebar-nav-admin[data-active="true"]:hover {
   background: var(--sidebar-nav-active);
   color: var(--primary-foreground);
   box-shadow: var(--sidebar-nav-shadow);
@@ -998,7 +998,7 @@
   margin-inline: auto;
 }
 
-.sidebar-nav-admin-collapsed[data-active='true'] {
+.sidebar-nav-admin-collapsed[data-active="true"] {
   background: var(--sidebar-nav-active);
   color: var(--primary-foreground);
   box-shadow: var(--sidebar-nav-shadow);
@@ -1079,7 +1079,7 @@
 
 /* ========== Theme Change Water-like Wave (View Transitions) ========== */
 @property --reveal-radius {
-  syntax: '<length-percentage>';
+  syntax: "<length-percentage>";
   inherits: false;
   initial-value: 0px;
 }

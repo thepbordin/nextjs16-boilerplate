@@ -1,7 +1,9 @@
 'use client';
 
+import { LogOut, PanelLeftClose, PanelLeftOpen } from 'lucide-react';
+import { usePathname } from 'next/navigation';
+import { useTranslations } from 'next-intl';
 import React from 'react';
-
 import { Avatar, AvatarFallback } from '@/components/ui/avatar';
 import {
   Breadcrumb,
@@ -24,9 +26,6 @@ import { useAuth } from '@/features/auth/hooks/auth-provider';
 import LanguageSwitcher from '@/features/i18n/components/language-switcher';
 import { ThemeToggle } from '@/features/theme/components/theme-toggle';
 import { cn } from '@/libs/utils';
-import { LogOut, PanelLeftClose, PanelLeftOpen } from 'lucide-react';
-import { useTranslations } from 'next-intl';
-import { usePathname } from 'next/navigation';
 import { useSidebarCollapsed } from './sidebar';
 
 export function Topbar() {

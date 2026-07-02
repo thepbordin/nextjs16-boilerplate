@@ -1,9 +1,9 @@
 'use client';
 
-import { siteConfig } from '@/features/site/config';
-import { cn } from '@/libs/utils';
 import { Globe } from 'lucide-react';
 import Image from 'next/image';
+import { siteConfig } from '@/features/site/config';
+import { cn } from '@/libs/utils';
 
 interface LogoProps {
   className?: string;

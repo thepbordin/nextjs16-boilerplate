@@ -1,5 +1,5 @@
-import { baseUrl } from '@/features/site/config';
 import type { MetadataRoute } from 'next';
+import { baseUrl } from '@/features/site/config';
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const routes = ['', '/ui-components', '/about', '/login', '/unauthorized'];

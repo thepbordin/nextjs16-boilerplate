@@ -1,14 +1,14 @@
-import { HomeGetStartedSection } from '@/components/shared/get-started-section';
-import {
-  getLocaleDirection,
-  siteConfig,
-  type Locale,
-} from '@/features/site/config';
-import { getGitHubStars } from '@/features/site/github';
-import { cn } from '@/libs/utils';
 import { Check } from 'lucide-react';
 import type { Metadata } from 'next';
 import { getLocale, getTranslations } from 'next-intl/server';
+import { HomeGetStartedSection } from '@/components/shared/get-started-section';
+import {
+  getLocaleDirection,
+  type Locale,
+  siteConfig,
+} from '@/features/site/config';
+import { getGitHubStars } from '@/features/site/github';
+import { cn } from '@/libs/utils';
 
 export const generateMetadata = async (): Promise<Metadata> => {
   const t = await getTranslations();

@@ -1,5 +1,33 @@
 'use client';
 
+import type { VariantProps } from 'class-variance-authority';
+import {
+  AlertCircle,
+  AlignCenter,
+  AlignLeft,
+  AlignRight,
+  Bold,
+  ChevronRight,
+  Heart,
+  Italic,
+  Mail,
+  Moon,
+  Search,
+  Settings,
+  Star,
+  Sun,
+} from 'lucide-react';
+import { useTranslations } from 'next-intl';
+import {
+  type MouseEvent,
+  type ReactNode,
+  useCallback,
+  useEffect,
+  useRef,
+  useState,
+} from 'react';
+import { useForm } from 'react-hook-form';
+import { toast } from 'sonner';
 import { PageHeader } from '@/components/shared/page-header';
 import TextLink from '@/components/shared/text-link';
 import {
@@ -160,34 +188,6 @@ import {
   TooltipTrigger,
 } from '@/components/ui/tooltip';
 import { cn } from '@/libs/utils';
-import type { VariantProps } from 'class-variance-authority';
-import {
-  AlertCircle,
-  AlignCenter,
-  AlignLeft,
-  AlignRight,
-  Bold,
-  ChevronRight,
-  Heart,
-  Italic,
-  Mail,
-  Moon,
-  Search,
-  Settings,
-  Star,
-  Sun,
-} from 'lucide-react';
-import { useTranslations } from 'next-intl';
-import {
-  type MouseEvent,
-  type ReactNode,
-  useCallback,
-  useEffect,
-  useRef,
-  useState,
-} from 'react';
-import { useForm } from 'react-hook-form';
-import { toast } from 'sonner';
 
 type ButtonVariant = NonNullable<
   VariantProps<typeof buttonVariants>['variant']
@@ -499,7 +499,7 @@ function OnThisPageNav({
     if (linkTop < viewTop || linkBottom > viewBottom) {
       link.scrollIntoView({ block: 'nearest' });
     }
-  }, [activeTarget]);
+  }, []);
 
   return (
     <nav

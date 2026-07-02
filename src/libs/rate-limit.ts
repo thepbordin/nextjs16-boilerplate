@@ -1,8 +1,8 @@
 import 'server-only';
 
-import { env } from '@/libs/env';
 import { Ratelimit } from '@upstash/ratelimit';
 import { Redis } from '@upstash/redis';
+import { env } from '@/libs/env';
 
 let ratelimit: Ratelimit | null = null;
 

@@ -1,5 +1,19 @@
 'use client';
 
+import {
+  Calendar as CalendarIcon,
+  Check,
+  Cpu,
+  FileText,
+  Globe,
+  type LucideIcon,
+  Search,
+  Shield,
+  Shuffle,
+  Star,
+} from 'lucide-react';
+import type { ReactNode } from 'react';
+import { useEffect, useState } from 'react';
 import { GithubIcon } from '@/components/icons/github-icon';
 import { VercelIcon } from '@/components/icons/vercel-icon';
 import { Button } from '@/components/ui/button';
@@ -14,25 +28,11 @@ import {
 import { Switch } from '@/components/ui/switch';
 import {
   getLocaleDirection,
-  siteConfig,
   type Locale,
+  siteConfig,
 } from '@/features/site/config';
 import { githubRepoUrl, vercelDeployUrl } from '@/features/site/github';
 import { cn } from '@/libs/utils';
-import {
-  Calendar as CalendarIcon,
-  Check,
-  Cpu,
-  FileText,
-  Globe,
-  Search,
-  Shield,
-  Shuffle,
-  Star,
-  type LucideIcon,
-} from 'lucide-react';
-import type { ReactNode } from 'react';
-import { useEffect, useState } from 'react';
 import TextLink from './text-link';
 
 interface HomeCardProps {

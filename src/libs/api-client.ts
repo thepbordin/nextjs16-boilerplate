@@ -1,6 +1,6 @@
-import { env } from '@/libs/env';
-import { ofetch, type FetchOptions } from 'ofetch';
+import { type FetchOptions, ofetch } from 'ofetch';
 import type { z } from 'zod';
+import { env } from '@/libs/env';
 
 const baseURL =
   env.NEXT_PUBLIC_APP_URL ??

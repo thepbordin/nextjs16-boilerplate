@@ -1,7 +1,7 @@
 import {
   defaultLocale,
-  supportedLocales,
   type Locale,
+  supportedLocales,
 } from '@/features/site/config';
 
 export const LOCALE_COOKIE_NAME = 'NEXT_LOCALE';

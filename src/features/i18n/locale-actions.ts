@@ -2,7 +2,7 @@
 
 import { revalidatePath } from 'next/cache';
 import { cookies } from 'next/headers';
-import { LOCALE_COOKIE_NAME, isValidLocale } from './routing';
+import { isValidLocale, LOCALE_COOKIE_NAME } from './routing';
 
 export async function setLocaleAction(locale: string) {
   if (!isValidLocale(locale)) return;

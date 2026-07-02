@@ -1,6 +1,6 @@
+import { describe, expect, it } from 'vitest';
 import { isValidLocale, resolveLocale } from '@/features/i18n/routing';
 import { defaultLocale } from '@/features/site/config';
-import { describe, expect, it } from 'vitest';
 
 describe('i18n routing', () => {
   it('returns supported locale values', () => {

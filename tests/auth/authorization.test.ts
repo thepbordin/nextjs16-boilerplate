@@ -1,6 +1,6 @@
+import { describe, expect, it } from 'vitest';
 import { hasPermission } from '@/features/auth/rbac/can';
 import { getPermissionsForRole } from '@/features/auth/rbac/roles';
-import { describe, expect, it } from 'vitest';
 
 describe('authorization', () => {
   it('grants admin permissions to the admin role', () => {

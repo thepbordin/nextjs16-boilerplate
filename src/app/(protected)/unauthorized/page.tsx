@@ -1,7 +1,7 @@
+import Link from 'next/link';
+import { getTranslations } from 'next-intl/server';
 import { PageHeader, PageLayout } from '@/components/shared/page-header';
 import { Button } from '@/components/ui/button';
-import { getTranslations } from 'next-intl/server';
-import Link from 'next/link';
 
 const UnauthorizedPage = async () => {
   const t = await getTranslations('errors');

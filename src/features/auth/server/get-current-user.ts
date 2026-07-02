@@ -1,7 +1,7 @@
 import 'server-only';
 
-import { env } from '@/libs/env';
 import { headers } from 'next/headers';
+import { env } from '@/libs/env';
 import { auth } from '../lib/auth';
 import { getPermissionsForRole, getRoleFromEmail } from '../rbac/roles';
 import type { AuthUser } from '../types';

@@ -1,6 +1,6 @@
+import { getTranslations } from 'next-intl/server';
 import { PageHeader, PageLayout } from '@/components/shared/page-header';
 import { requirePermission } from '@/features/auth/rbac/require';
-import { getTranslations } from 'next-intl/server';
 
 const UserDashboardPage = async () => {
   await requirePermission('dashboard.view:user');

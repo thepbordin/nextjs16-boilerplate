@@ -1,5 +1,5 @@
 import { apiFetch } from '@/libs/api-client';
-import { userListSchema, userSchema, type User } from './schemas/user';
+import { type User, userListSchema, userSchema } from './schemas/user';
 
 export async function getUsers(): Promise<User[]> {
   return apiFetch('/users', { schema: userListSchema });

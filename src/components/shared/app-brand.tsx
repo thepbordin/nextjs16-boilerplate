@@ -1,8 +1,8 @@
 'use client';
 
+import Link from 'next/link';
 import { siteConfig } from '@/features/site/config';
 import { cn } from '@/libs/utils';
-import Link from 'next/link';
 import { Logo } from './logo';
 
 interface AppBrandProps {
